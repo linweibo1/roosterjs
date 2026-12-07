@@ -185,3 +185,10 @@
 
 -   编辑器不往正文容器写 background-color，底色由调用方容器提供，避免暗夜下编辑器换算的底色与调用方容器颜色不一致
     -   [LifecyclePlugin.ts](roosterjs-content-model-core/lib/corePlugin/lifecycle/LifecyclePlugin.ts)
+
+### 27. 撤销快照的光标路径
+
+-   光标落在两个相邻文本节点之间时，按子节点下标记录的路径在归一化 DOM 上会落到合并后的文本之后，改按前一个文本节点的末尾记录，恢复时才能落回原位
+    -   [getPath.ts](roosterjs-content-model-core/lib/coreApi/addUndoSnapshot/getPath.ts)
+-   每条快照都带 additionalState，按有无判定时内容相同的快照永远不算同一条，只挪过光标时轮前快照被整条丢弃、撤销落回旧光标；改按内容判等，相同时替换栈顶的光标
+    -   [SnapshotsManagerImpl.ts](roosterjs-content-model-core/lib/corePlugin/undo/SnapshotsManagerImpl.ts)

@@ -50,8 +50,11 @@ class SnapshotsManagerImpl implements SnapshotsManager {
         const isSameSnapshot =
             currentSnapshot &&
             currentSnapshot.html == snapshot.html &&
-            !currentSnapshot.additionalState &&
-            !snapshot.additionalState &&
+            // todo: xmail: 每条快照都带 additionalState，按有无判定时内容相同的快照永远不算同一条，只挪过光标时轮前快照被整条丢弃、撤销落回旧光标；改按内容判等，相同时替换栈顶的光标
+            // !currentSnapshot.additionalState &&
+            // !snapshot.additionalState &&
+            JSON.stringify(currentSnapshot.additionalState) ==
+                JSON.stringify(snapshot.additionalState) &&
             !currentSnapshot.entityStates &&
             !snapshot.entityStates;
         const addSnapshot = !currentSnapshot || shouldAddSnapshot(currentSnapshot, snapshot);

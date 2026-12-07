@@ -22,6 +22,13 @@ export function getPath(node: Node | null, offset: number, rootNode: Node): numb
         return result;
     }
 
+    // todo: xmail: 光标落在两个相邻文本节点之间时，按子节点下标记录的路径在归一化 DOM 上会落到合并后的文本之后，改按前一个文本节点的末尾记录，恢复时才能落回原位
+    const prevNode = node.childNodes[offset - 1];
+    if (isNodeOfType(node.childNodes[offset], 'TEXT_NODE') && isNodeOfType(prevNode, 'TEXT_NODE')) {
+        node = prevNode;
+        offset = prevNode.nodeValue?.length ?? 0;
+    }
+
     if (isNodeOfType(node, 'TEXT_NODE')) {
         parent = node.parentNode;
 
