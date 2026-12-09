@@ -132,6 +132,21 @@ export class ImageEditPlugin implements ImageEditor, EditorPlugin {
                             this.isCropMode,
                             true /* shouldSelectImage */
                         );
+                        // todo: xmail: 退出编辑态的重建会换掉图片节点并吞掉原生选区，退出后把光标重新落到新图片节点后面，图片选中态不跨失焦保持，回焦恢复走 range 缓存通道
+                        const selection = this.editor.getDOMSelection();
+                        if (
+                            selection?.type == 'image' &&
+                            this.editor.getDocument().contains(selection.image)
+                        ) {
+                            const range = this.editor.getDocument().createRange();
+                            range.setStartAfter(selection.image);
+                            range.collapse(true);
+                            this.editor.setDOMSelection({
+                                type: 'range',
+                                range,
+                                isReverted: false,
+                            });
+                        }
                     }
                 },
             },

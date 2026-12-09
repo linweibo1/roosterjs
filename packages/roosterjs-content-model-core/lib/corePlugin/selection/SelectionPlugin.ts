@@ -327,7 +327,9 @@ class SelectionPlugin implements PluginWithState<SelectionPluginState> {
             case 'image':
                 if (!isModifierKey(rawEvent) && !rawEvent.shiftKey && selection.image.parentNode) {
                     if (key === 'Escape') {
-                        this.selectBeforeOrAfterElement(editor, selection.image);
+                        // this.selectBeforeOrAfterElement(editor, selection.image);
+                        // todo: xmail: Esc 退出图片编辑态后光标落到图片后面，与失焦退出的行为保持一致
+                        this.selectBeforeOrAfterElement(editor, selection.image, true /* after */);
                         rawEvent.stopPropagation();
                     } else if (key !== 'Delete' && key !== 'Backspace') {
                         this.selectBeforeOrAfterElement(editor, selection.image);

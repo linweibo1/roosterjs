@@ -192,3 +192,10 @@
     -   [getPath.ts](roosterjs-content-model-core/lib/coreApi/addUndoSnapshot/getPath.ts)
 -   每条快照都带 additionalState，按有无判定时内容相同的快照永远不算同一条，只挪过光标时轮前快照被整条丢弃、撤销落回旧光标；改按内容判等，相同时替换栈顶的光标
     -   [SnapshotsManagerImpl.ts](roosterjs-content-model-core/lib/corePlugin/undo/SnapshotsManagerImpl.ts)
+
+### 28. 图片退出编辑态后光标落到图片后面
+
+-   blur 退出编辑态的重建会换掉图片节点并吞掉原生选区，退出后把光标重新落到新图片节点后面，图片选中态不跨失焦保持，回焦恢复走 range 缓存通道
+    -   [ImageEditPlugin.ts](roosterjs-content-model-plugins/lib/imageEdit/ImageEditPlugin.ts)
+-   Esc 退出图片编辑态后光标落到图片后面，与失焦退出的行为保持一致
+    -   [SelectionPlugin.ts](roosterjs-content-model-core/lib/corePlugin/selection/SelectionPlugin.ts)
