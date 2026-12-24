@@ -199,3 +199,8 @@
     -   [ImageEditPlugin.ts](roosterjs-content-model-plugins/lib/imageEdit/ImageEditPlugin.ts)
 -   Esc 退出图片编辑态后光标落到图片后面，与失焦退出的行为保持一致
     -   [SelectionPlugin.ts](roosterjs-content-model-core/lib/corePlugin/selection/SelectionPlugin.ts)
+
+### 29. 右键菜单取焦点节点不折叠真实选区
+
+-   getDOMSelection 返回浏览器实时选区，直接 collapse 会折叠真实选区；折叠后的根节点即起点容器，直接取起点容器
+    -   [ContextMenuPlugin.ts](roosterjs-content-model-core/lib/corePlugin/contextMenu/ContextMenuPlugin.ts)

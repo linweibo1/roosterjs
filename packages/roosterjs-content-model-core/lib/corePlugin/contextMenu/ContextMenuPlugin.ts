@@ -110,7 +110,9 @@ class ContextMenuPlugin implements PluginWithState<ContextMenuPluginState> {
 
         if (selection) {
             if (selection.type == 'range') {
-                selection.range.collapse(true /*toStart*/);
+                // todo: xmail: getDOMSelection 返回浏览器实时选区，直接 collapse 会折叠真实选区；折叠后的根节点即起点容器，直接取起点容器
+                // selection.range.collapse(true /*toStart*/);
+                return selection.range.startContainer;
             }
 
             return getSelectionRootNode(selection) || null;
